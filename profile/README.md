@@ -1,44 +1,62 @@
-```text
-▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
-▒▒▒▒   ▒▒▒▒   ▒▒▒▒      ▒▒     ▒▒▒▒  ▒▒▒  ▒▒▒
-▒▒   ▒▒▒▒   ▒▒▒▒▒▒  ▒▒▒▒▒▒  ▒▒▒  ▒▒  ▒▒  ▒▒▒▒
-▒   ▒▒▒▒   ▒▒▒▒▒▒▒▒    ▒▒▒  ▒▒▒  ▒▒    ▒▒▒▒▒▒
-▒▒   ▒▒▒▒   ▒▒▒▒▒▒▒▒▒▒  ▒▒  ▒▒▒  ▒▒  ▒▒  ▒▒▒▒
-▒▒▒▒   ▒▒▒▒   ▒▒▒▒      ▒▒     ▒▒▒▒  ▒▒▒  ▒▒▒
-▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒
-```
+# Kiuwan DevOps SDK
 
-The `Kiuwan-DevOps-SDK` GitHub organization brings together Shiftleft tooling, integrations, and reference assets to accelerate Kiuwan adoption across DevOps and DevSecOps workflows.
+This GitHub organization brings together reusable integration layers, CI/CD
+assets, and reference projects that help teams adopt Kiuwan across developer
+workflows and delivery pipelines.
 
 ## What you will find here
 
-- Reusable tooling to integrate Kiuwan analysis into pipelines and developer environments.
-- Reference repositories for GitHub Actions, Jenkins, base images, and shared configuration.
-- Local-first developer workflows, including VS Code, MCP, and assisted remediation experiments.
-- Test and validation projects used to demonstrate onboarding, integration patterns, and controlled vulnerable scenarios.
+- GitHub Actions and reusable workflows for Kiuwan-based analysis flows
+- Azure DevOps templates and helper scripts for YAML pipelines
+- Jenkins shared-library assets and supporting runtime components
+- Opinionated wrappers around the Kiuwan CLI and Kiuwan platform APIs
+- Configuration-as-Code patterns, examples, and test projects
+- Developer-facing experiments for local workflows, IDE integration, and
+  assisted remediation
+
+## How to think about these repositories
+
+The repositories in this organization focus on orchestration, integration,
+developer experience, and reference implementation patterns.
+
+They are not the analysis engine itself. Actual analysis execution and licensed
+platform capabilities remain in the Kiuwan CLI and Kiuwan platform services.
 
 ## Featured repositories
 
 | Repository | Purpose |
 | --- | --- |
-| [`sdk-devsecops-kiuwan`](https://github.com/Kiuwan-DevOps-SDK/sdk-devsecops-kiuwan) | Core toolkit for adopting Kiuwan in DevSecOps processes. |
-| `sdk-devsecops-kiuwan-config` | Shared configuration and conventions across integrations. |
-| `sdk-devsecops-kiuwan-gh-action` | GitHub Actions integration for Kiuwan-based workflows. |
-| `sdk-devsecops-kiuwan-baseimage` | Standard base image for CI environments. |
-| `jenkins-kdso-shared-library` | Shared library for Jenkins pipelines. |
-| `jenkins-kdso-image` | Supporting image for Jenkins-based execution. |
-| `kiuwan_survey_mode` | Local-first experimentation with incremental analysis, CLI, MCP, and VS Code. |
-| `vscode_assistant` | Developer assistance flows built around Kiuwan findings. |
-| `sdk-test-vulnerable-app` | Controlled vulnerable application for demos, tests, and validation. |
-| `pmd-apex-kiuwan-plugin` | Complementary plugin for specific analysis scenarios. |
+| [`sdk-devsecops-kiuwan`](https://github.com/Kiuwan-DevOps-SDK/sdk-devsecops-kiuwan) | Opinionated Python wrapper for running Kiuwan flows in CI. |
+| [`sdk-devsecops-kiuwan-gh-action`](https://github.com/Kiuwan-DevOps-SDK/sdk-devsecops-kiuwan-gh-action) | GitHub Actions integration layer and reusable workflows. |
+| [`sdk-devsecops-kiuwan-ado`](https://github.com/Kiuwan-DevOps-SDK/sdk-devsecops-kiuwan-ado) | Azure DevOps templates and scripts for Kiuwan adoption. |
+| [`sdk-devsecops-kiuwan-config`](https://github.com/Kiuwan-DevOps-SDK/sdk-devsecops-kiuwan-config) | Configuration-as-Code structure shared across CI platforms. |
+| [`jenkins-kdso-shared-library`](https://github.com/Kiuwan-DevOps-SDK/jenkins-kdso-shared-library) | Jenkins shared library for Kiuwan pipeline flows. |
+| [`sdk-devsecops-kiuwan-baseimage`](https://github.com/Kiuwan-DevOps-SDK/sdk-devsecops-kiuwan-baseimage) | Base runtime image and related CI packaging assets. |
+| [`test-vulnerable-app`](https://github.com/Kiuwan-DevOps-SDK/test-vulnerable-app) | Controlled vulnerable sample project for demos and validation. |
 
-## Organization principles
+## Typical adoption paths
 
-- Make Kiuwan adoption practical in real delivery pipelines, not only in isolated examples.
-- Reuse components across CI/CD platforms whenever that reduces duplication and operational cost.
-- Bring security and quality feedback closer to the developer workflow.
-- Keep assets versioned, composable, and easy for teams to adopt.
+- **GitHub**: consume the reusable workflows or actions, keep secrets in your
+  own repository or organization, and connect them to your Kiuwan tenant.
+- **Azure DevOps**: consume shared templates from GitHub and bind them to your
+  own variable groups, service connections, and pipeline permissions.
+- **Jenkins**: consume the shared library and supporting runtime assets from
+  your Jenkins environment.
 
-## Access and collaboration
+## Working model
 
-Most repositories in this organization are internal. If you need access, more context, or want to contribute to a specific integration, start with the repository closest to your use case and coordinate with the organization maintainers.
+- Start with the repository that matches your CI platform.
+- Keep tenant-specific credentials, secrets, and environment settings in your
+  own delivery environment.
+- Prefer tagged versions or releases when consuming shared integrations.
+- Use the configuration repository pattern when you want policy and defaults to
+  evolve separately from pipeline code.
+
+## Access and contribution
+
+The repositories in this organization are intended to make Kiuwan adoption more
+practical, composable, and easier to operationalize.
+
+If you want to contribute, start with the repository closest to your platform
+or integration scenario and follow that repository's contribution and release
+guidance.
